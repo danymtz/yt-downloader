@@ -3,19 +3,19 @@ from mutagen.easyid3 import EasyID3
 from mutagen.id3 import ID3, APIC
 import os
 
-URL = "https://www.youtube.com/watch?v="
+URL = "https://www.youtube.com/watch?v=-LNuJRQfyVw"
 
 BITRATE = "128"
 
 COVER = "assets/cover/z2.png"
 
 TAGS = {
-    "title": "",
-    "artist": "",
+    "title": "Still Crazy For You (feat. Stephanie)",
+    "artist": "Grandmaster Q",
     "album": "",
-    "tracknumber": "",
-    "date": "",
-    "genre": ""
+    "tracknumber": "1",
+    "date": "2011",
+    "genre": "Hardstyle"
 }
 
 ydl_opts = {
