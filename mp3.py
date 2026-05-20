@@ -1,25 +1,20 @@
-# Imporatnte tener instalado FFmpeg desde: https://www.gyan.dev/ffmpeg/builds/
-
-# Para actualzar el ytdlp ---- python -m pip install -U yt-dlp
-# python -m pip install mutagen
-
 import yt_dlp
 from mutagen.easyid3 import EasyID3
 from mutagen.id3 import ID3, APIC
 import os
 
-URL = "https://www.youtube.com/watch?v=x_c--I2PSPc"
+URL = "https://www.youtube.com/watch?v="
 BITRATE = "128"
 
 COVER = "assets/cover/z2.png"
 
 TAGS = {
-    "title": "Quizá, Quizá, Quizá",
-    "artist": "Rigo Tovar",
-    "album": "Cómo Será La Mujer",
-    "tracknumber": "5",
-    "date": "1973",
-    "genre": "Cumbia"
+    "title": "",
+    "artist": "",
+    "album": "",
+    "tracknumber": "",
+    "date": "",
+    "genre": ""
 }
 
 ydl_opts = {
@@ -46,7 +41,6 @@ ydl_opts = {
 }
 
 with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-    #ydl.download([URL])
     info = ydl.extract_info(URL, download=True)
     filename = ydl.prepare_filename(info)
     filename = os.path.splitext(filename)[0] + ".mp3"
