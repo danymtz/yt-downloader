@@ -4,6 +4,7 @@ from mutagen.id3 import ID3, APIC
 import os
 
 URL = "https://www.youtube.com/watch?v="
+
 BITRATE = "128"
 
 COVER = "assets/cover/z2.png"
@@ -53,18 +54,19 @@ for key, value in TAGS.items():
 
 audio.save(v2_version=3)
 
-audio = ID3(filename)
-audio.delall("APIC")
+if COVER:
+    audio = ID3(filename)
+    audio.delall("APIC")
 
-with open(COVER, "rb") as img:
-    audio.add(APIC(
-        encoding=3,
-        mime="image/png",
-        type=3,
-        desc="Cover",
-        data=img.read()
-    ))
+    with open(COVER, "rb") as img:
+        audio.add(APIC(
+            encoding=3,
+            mime="image/png",
+            type=3,
+            desc="Cover",
+            data=img.read()
+        ))
 
-audio.save(v2_version=3)
+    audio.save(v2_version=3)
 
 print(f"file downloaded: {filename}")
