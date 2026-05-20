@@ -11,7 +11,7 @@ import os
 URL = "https://www.youtube.com/watch?v=x_c--I2PSPc"
 BITRATE = "128"
 
-COVER = "z2.png"
+COVER = "assets/cover/z2.png"
 
 TAGS = {
     "title": "Quizá, Quizá, Quizá",
@@ -26,8 +26,8 @@ ydl_opts = {
     "format": "bestaudio",
     "outtmpl": "%(title).200s.%(ext)s",
     "restrictfilenames": True,
-    "ffmpeg_location": r"ffmpeg-2026-04-30-git-cc3ca17127-essentials_build\bin",
-    "cookiefile": "cookies.txt",
+    "ffmpeg_location": r"assets/ffmpeg-2026-04-30-git-cc3ca17127-essentials_build/bin",
+    "cookiefile": "assets/cookies/cookies.txt",
     "js_runtimes": {
         "node": {
             "exe": r"C:\Program Files\nodejs\node.exe"
