@@ -4,7 +4,7 @@ Python script to download audio from youtube; this program converts MP3 and adds
 
 ---
 
-## Requisitions
+## Requirements
 
 ### 1. Python
 
@@ -84,7 +84,8 @@ URL = "https://www.youtube.com/watch?v=..."
 
 ---
 
-### Bitrate del audio
+### Audio bitrate
+#### Recommended options:  "96", "128", "192", "256", "320"
 
 ```python
 BITRATE = "128"
@@ -184,7 +185,7 @@ The script will run in the most cases.
 
 ## License
 
-Personal use / educational.
+Personal use / education.
 We respect YouTube terms.
 
 ---

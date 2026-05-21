@@ -3,18 +3,19 @@ from mutagen.easyid3 import EasyID3
 from mutagen.id3 import ID3, APIC
 import os
 
-URL = "https://www.youtube.com/watch?v="
+URL = "https://www.youtube.com/watch?v=-LNuJRQfyVw"
+
 BITRATE = "128"
 
 COVER = "assets/cover/z2.png"
 
 TAGS = {
-    "title": "",
-    "artist": "",
+    "title": "Still Crazy For You (feat. Stephanie)",
+    "artist": "Grandmaster Q",
     "album": "",
-    "tracknumber": "",
-    "date": "",
-    "genre": ""
+    "tracknumber": "1",
+    "date": "2011",
+    "genre": "Hardstyle"
 }
 
 ydl_opts = {
@@ -53,18 +54,19 @@ for key, value in TAGS.items():
 
 audio.save(v2_version=3)
 
-audio = ID3(filename)
-audio.delall("APIC")
+if COVER:
+    audio = ID3(filename)
+    audio.delall("APIC")
 
-with open(COVER, "rb") as img:
-    audio.add(APIC(
-        encoding=3,
-        mime="image/png",
-        type=3,
-        desc="Cover",
-        data=img.read()
-    ))
+    with open(COVER, "rb") as img:
+        audio.add(APIC(
+            encoding=3,
+            mime="image/png",
+            type=3,
+            desc="Cover",
+            data=img.read()
+        ))
 
-audio.save(v2_version=3)
+    audio.save(v2_version=3)
 
 print(f"file downloaded: {filename}")
