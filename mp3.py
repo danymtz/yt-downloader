@@ -3,6 +3,9 @@ from mutagen.easyid3 import EasyID3
 from mutagen.id3 import ID3, APIC
 import os
 from PIL import Image
+from version import __version__
+
+print(f"yt-toolkit v{__version__} | KRV Labs")
 
 URL = "https://www.youtube.com/watch?v=-LNuJRQfyVw"
 

@@ -1,4 +1,4 @@
-# YouTube Downloader video to MP3
+# YT Toolkit video to MP3
 
 Python script to download audio from youtube; this program converts MP3 and adds personalized metadata.
 
