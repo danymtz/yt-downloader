@@ -53,6 +53,7 @@ Install:
 ```bash
 python -m pip install -U yt-dlp
 python -m pip install mutagen
+python -m pip install pillow
 ```
 
 ---
