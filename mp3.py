@@ -2,12 +2,11 @@ import yt_dlp
 from mutagen.easyid3 import EasyID3
 from mutagen.id3 import ID3, APIC
 import os
+from PIL import Image
 
 URL = "https://www.youtube.com/watch?v=-LNuJRQfyVw"
 
 BITRATE = "128"
-
-COVER = "assets/cover/z2.png"
 
 TAGS = {
     "title": "Still Crazy For You (feat. Stephanie)",
@@ -41,6 +40,16 @@ ydl_opts = {
     ],
 }
 
+ORIGINAL_COVER = "assets/cover/z1.jpg"
+
+PROCESSED_COVER = "assets/cover/z2.png"
+
+def process_cover(input_path: str, output_path: str, size: int = 400) -> str:
+    img = Image.open(input_path).convert("RGB")
+    img = img.resize((size, size), Image.Resampling.LANCZOS)
+    img.save(output_path, format="PNG", optimize=True)
+    return output_path
+
 with yt_dlp.YoutubeDL(ydl_opts) as ydl:
     info = ydl.extract_info(URL, download=True)
     filename = ydl.prepare_filename(info)
@@ -54,7 +63,10 @@ for key, value in TAGS.items():
 
 audio.save(v2_version=3)
 
-if COVER:
+if ORIGINAL_COVER:
+    
+    COVER = process_cover(ORIGINAL_COVER, PROCESSED_COVER)
+
     audio = ID3(filename)
     audio.delall("APIC")
 
